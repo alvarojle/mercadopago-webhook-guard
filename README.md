@@ -1,5 +1,6 @@
 # mercadopago-webhook-guard
 
+[![PyPI version](https://img.shields.io/pypi/v/mercadopago-webhook-guard.svg)](https://pypi.org/project/mercadopago-webhook-guard/)
 [![CI](https://github.com/alvarojle/mercadopago-webhook-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/alvarojle/mercadopago-webhook-guard/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -20,10 +21,10 @@ Integrating Mercado Pago webhooks in production usually fails in three subtle pl
 
 ```bash
 # Core library (zero runtime dependencies)
-pip install git+https://github.com/alvarojle/mercadopago-webhook-guard.git
+pip install mercadopago-webhook-guard
 
 # With FastAPI adapter and/or Redis store
-pip install "mercadopago-webhook-guard[fastapi,redis] @ git+https://github.com/alvarojle/mercadopago-webhook-guard.git"
+pip install "mercadopago-webhook-guard[fastapi,redis]"
 ```
 
 ## Quick Start (FastAPI)
