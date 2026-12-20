@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mercadopago-webhook-guard"
+version = "0.1.0"
+description = "HMAC signature verification, replay protection, and pluggable idempotency guard for Mercado Pago webhooks in Python and FastAPI."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+  {name = "Alvaro Leon Estrella", email = "leonalvaro411@gmail.com"}
+]
+requires-python = ">=3.10"
+keywords = [
+  "mercadopago",
+  "webhooks",
+  "fastapi",
+  "idempotency",
+  "hmac",
+  "payments",
+  "security"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.optional-dependencies]
+fastapi = ["fastapi>=0.100.0"]
+redis = ["redis>=5.0.0"]
+dev = ["pytest>=8.0.0", "ruff>=0.6.0", "fastapi>=0.100.0", "httpx>=0.27.0"]
+
+[project.scripts]
+mp-webhook-guard = "mercadopago_webhook_guard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alvarojle/mercadopago-webhook-guard"
+Repository = "https://github.com/alvarojle/mercadopago-webhook-guard"
+Issues = "https://github.com/alvarojle/mercadopago-webhook-guard/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mercadopago_webhook_guard = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
